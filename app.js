@@ -30,14 +30,14 @@ const EXERCISES = [
     cue: 'Breathe softly',
   },
   {
-    id: 'brow', name: 'Soft brow release', area: 'Forehead', level: 'gentle', kind: 'rest',
-    desc: 'Notice and release habitual forehead tension.',
+    id: 'brow', name: 'Soften the face', area: 'Relaxation', level: 'gentle', kind: 'rest', art: 'palms',
+    desc: 'Rest warm, cupped hands over the face.',
     steps: [
-      'Place clean fingertips lightly above your eyebrows.',
-      'Let the eyebrows settle without pushing or pulling the skin.',
-      'Breathe normally; keep your forehead quiet.',
+      'Rub your palms together briskly until they feel warm.',
+      'Cup your hands and rest them on your face, one on each side: fingertips at the top of your face, palms over your eyes and cheeks, leaving your nose and mouth free.',
+      'Breathe gently and hold, feeling the warm embrace. Let your whole face soften under your hands.',
     ],
-    cue: 'Soften your forehead',
+    cue: 'Breathe gently, feel the warmth',
   },
   {
     id: 'eyes', name: 'Gentle eye rest', area: 'Eyes', level: 'gentle', kind: 'cycle', work: 5, rest: 5,
@@ -503,6 +503,13 @@ function art(id = 'reset') {
   switch (key) {
     case 'brow':
       extra = `<path d="M70 57q10-5 20-2m40 0q10-3 20 2" ${accent}/>${dot(76, 51)}${dot(144, 51)}`;
+      break;
+    case 'palms':
+      // cupped hands over eyes and cheeks, nose and mouth left free
+      extra = '<g fill="#e8c9b5" fill-opacity=".9" stroke="#a95e47" stroke-width="2.2">' +
+        '<path d="M98 58q-4-16-24-16q-26 4-26 36q0 32 28 42q14 3 20-6q-6-30 2-56Z"/>' +
+        '<path d="M122 58q4-16 24-16q26 4 26 36q0 32-28 42q-14 3-20-6q6-30-2-56Z"/></g>' +
+        `<path d="M62 46v-10m10 8V32m10 10V32m56 10V32m10 12V32m10 14V36" ${accent}/>`;
       break;
     case 'eyes':
     case 'blink':
