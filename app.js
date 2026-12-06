@@ -91,13 +91,14 @@ const EXERCISES = [
   },
   {
     id: 'neck', name: 'Head alignment', area: 'Neck', level: 'gentle', kind: 'cycle', work: 5, rest: 5,
-    desc: 'A tiny movement to find a neutral head position.',
+    desc: 'Slow turns to each side with a long neck.',
     steps: [
-      'Sit upright, looking straight ahead.',
-      'Gently glide your head straight back a tiny amount, keeping your chin level.',
-      'Return to your natural position. Skip if you have neck pain or dizziness.',
+      'Sit upright and make sure your neck is long.',
+      'Slowly twist your head as far as you can to the right, as though you are looking over your right shoulder. Only twist as far as is comfortable.',
+      'Keep your shoulders facing forward and your face relaxed.',
+      'Repeat to the left. Hold for a count of 5 in each position. Skip if you have neck pain or dizziness.',
     ],
-    cue: 'Glide back slightly',
+    cue: 'Look over your right shoulder', releaseCue: 'Look over your left shoulder',
   },
   {
     id: 'blink', name: 'Natural blink', area: 'Eyes', level: 'gentle', kind: 'rest',
@@ -529,7 +530,8 @@ function art(id = 'reset') {
       extra = `<path d="M86 136v12m-4-5 4 5 4-5m44-7v12m-4-5 4 5 4-5" ${accent}/>`;
       break;
     case 'neck':
-      extra = `<path d="M126 171h-30m7-6-7 6 7 6" ${accent}/>`;
+      // curved two-way arrow above the head: turning left and right
+      extra = `<path d="M80 16q30-14 60 0m-9 1 9-1-3-8M89 17l-9-1 3-8" ${accent}/>`;
       break;
     case 'shoulders':
       extra = `<path d="M43 165v15m-5-5 5 5 5-5m129-10v15m-5-5 5 5 5-5" ${accent}/>`;
