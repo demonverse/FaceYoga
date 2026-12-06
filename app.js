@@ -531,7 +531,7 @@ function art(id = 'reset') {
       break;
     case 'neck':
       // curved two-way arrow around the neck: turning left and right
-      extra = `<path d="M80 176q30 12 60 0m-8-5 8 5-8 4M88 171l-8 5 8 4" ${accent}/>`;
+      extra = `<path d="M74 160q36 16 72 0m-10-4 10 4-7 8M84 156l-10 4 7 8" stroke="#a95e47" stroke-width="3"/>`;
       break;
     case 'shoulders':
       extra = `<path d="M43 165v15m-5-5 5 5 5-5m129-10v15m-5-5 5 5 5-5" ${accent}/>`;
