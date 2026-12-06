@@ -93,10 +93,11 @@ const EXERCISES = [
     cue: 'Open a little',
   },
   {
-    // One twist each way: 10 s turn right, 20 s hold, 10 s turn left, 20 s hold = 60 s
-    id: 'neck', name: 'Head alignment', area: 'Neck', level: 'gentle', kind: 'cycle',
+    // One twist each way: 5 s turn right (half a turn, from the centre), 20 s hold,
+    // 10 s turn left (all the way across), 20 s hold = 55 s
+    id: 'neck', name: 'Head alignment', area: 'Neck', level: 'gentle', kind: 'cycle', seconds: 55,
     pattern: [
-      { s: 10, cue: 'Turn slowly to the right', move: true },
+      { s: 5, cue: 'Turn slowly to the right', move: true },
       { s: 20, cue: 'Hold, looking over your right shoulder' },
       { s: 10, cue: 'Turn slowly to the left', move: true },
       { s: 20, cue: 'Hold, looking over your left shoulder' },
@@ -106,7 +107,7 @@ const EXERCISES = [
       'Sit upright and make sure your neck is long.',
       'Slowly twist your head as far as you can to the right, as though you are looking over your right shoulder. Only twist as far as is comfortable.',
       'Keep your shoulders facing forward and your face relaxed.',
-      'Repeat to the left. Take a slow 10 seconds to turn, then hold for 20 seconds on each side. Skip if you have neck pain or dizziness.',
+      'Repeat to the left. Take 5 seconds for the first turn and a slow 10 seconds to turn across to the left, then hold for 20 seconds on each side. Skip if you have neck pain or dizziness.',
     ],
   },
   {
