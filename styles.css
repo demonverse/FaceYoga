@@ -213,6 +213,10 @@ select {
 
 .art { width: 100%; display: block; }
 
+/* A light outline drawn under the guide arrows and dots so they show up on
+   skin, hair and background alike. */
+.art .halo, .art .halo * { stroke: #fff6e8; stroke-width: 6px; }
+
 .exercise {
   display: grid;
   grid-template-columns: 88px 1fr;

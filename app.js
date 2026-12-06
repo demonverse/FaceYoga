@@ -499,10 +499,18 @@ document.addEventListener('visibilitychange', () => {
    DRAWINGS
    =========================================================================== */
 
+// Colours for the person in the drawings
+const SKIN = '#b98161';        // mid-tone skin
+const SKIN_LIGHT = '#dcaa88';  // fingertips and palms
+const HAIR = '#33241d';
+const HAIR_SHINE = '#6b4c3b';  // curl texture
+const SHIRT = '#a9c4b6';
+const LINE = '#243b36';
+
 function art(id = 'reset') {
   const key = byId(id)?.art || id;
   const accent = 'stroke="#a95e47" stroke-width="2.5"';
-  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="#e8c9b5"/>`;
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="${SKIN_LIGHT}" stroke="#a95e47" stroke-width="1.6"/>`;
   const upArrow = `<path d="M110 14V2m-5 5 5-5 5 5" ${accent}/>`;
   const pucker = '<path d="M100 125q10-9 20 0q-10 9-20 0"/>';
   const wideEyes = '<ellipse cx="80" cy="78" rx="10" ry="6"/><ellipse cx="140" cy="78" rx="10" ry="6"/>';
@@ -518,7 +526,7 @@ function art(id = 'reset') {
       break;
     case 'palms':
       // cupped hands over eyes and cheeks, nose and mouth left free
-      extra = '<g fill="#e8c9b5" fill-opacity=".9" stroke="#a95e47" stroke-width="2.2">' +
+      extra = `<g fill="${SKIN_LIGHT}" stroke="#a95e47" stroke-width="2.2">` +
         '<path d="M98 58q-4-16-24-16q-26 4-26 36q0 32 28 42q14 3 20-6q-6-30 2-56Z"/>' +
         '<path d="M122 58q4-16 24-16q26 4 26 36q0 32-28 42q-14 3-20-6q6-30-2-56Z"/></g>' +
         `<path d="M62 46v-10m10 8V32m10 10V32m56 10V32m10 12V32m10 14V36" ${accent}/>`;
@@ -560,7 +568,7 @@ function art(id = 'reset') {
       break;
     case 'wide':
       eyes = wideEyes;
-      extra = '<rect x="66" y="34" width="88" height="14" rx="7" fill="#e8c9b5"/>';
+      extra = `<rect x="66" y="34" width="88" height="14" rx="7" fill="${SKIN_LIGHT}" stroke="#a95e47" stroke-width="1.6"/>`;
       break;
     case 'o':
       mouth = '<ellipse cx="110" cy="127" rx="7" ry="10"/>';
@@ -601,7 +609,7 @@ function art(id = 'reset') {
       break;
     case 'lion':
       eyes = wideEyes;
-      mouth = '<ellipse cx="110" cy="127" rx="12" ry="9"/><path d="M104 131q6 16 12 0" fill="#e8c9b5"/>';
+      mouth = '<ellipse cx="110" cy="127" rx="12" ry="9"/><path d="M104 131q6 16 12 0" fill="#d9777a"/>';
       break;
     default:
       extra = `<path d="M33 82q-10 16 0 32m154-32q10 16 0 32" ${accent}/>`;
@@ -609,10 +617,16 @@ function art(id = 'reset') {
 
   const label = escapeHtml(byId(id)?.name || 'Relaxation');
   return `<svg class="art" viewBox="0 0 220 205" role="img" aria-label="Schematic illustration: ${label}">
-    <g fill="none" stroke="#326a59" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M49 76c0-37 23-57 61-57s61 20 61 57v14c0 39-29 67-61 67S49 129 49 90Z" fill="#f7f4ee"/>
-      <path d="M50 76c12-5 17-24 19-37 20 17 45 19 80 9l21 29M48 86q-12-10-10 9t13 14m120-23q12-10 10 9t-13 14M90 153v18q-26 5-48 19m88-37v18q26 5 48 19M106 88l-6 19q10 5 19 0"/>
-      ${eyes}${mouth}${extra}
+    <g fill="none" stroke="${LINE}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M38 194q26-18 52-23h40q26 5 52 23Z" fill="${SHIRT}" stroke="none"/>
+      <path d="M90 140v31h40v-31Z" fill="${SKIN}" stroke="none"/>
+      <path d="M48 86q-12-10-10 9t13 14m120-23q12-10 10 9t-13 14" fill="${SKIN}"/>
+      <path d="M49 76c0-37 23-57 61-57s61 20 61 57v14c0 39-29 67-61 67S49 129 49 90Z" fill="${SKIN}"/>
+      <path d="M50 76A9 9 0 0 1 44 58A10 10 0 0 1 48 41A10 10 0 0 1 59 27A11 11 0 0 1 75 16A11 11 0 0 1 92 9A11 11 0 0 1 110 6A11 11 0 0 1 128 9A11 11 0 0 1 145 16A11 11 0 0 1 161 27A10 10 0 0 1 172 41A10 10 0 0 1 176 58A9 9 0 0 1 170 76C166 66 162 58 152 52A10 10 0 0 0 132 47A10 10 0 0 0 110 48A10 10 0 0 0 88 47A10 10 0 0 0 68 52C58 58 54 66 50 76Z" fill="${HAIR}" stroke="${HAIR}"/>
+      <path d="M68 32a4 4 0 1 1 6 4M94 20a4 4 0 1 1 6 4M120 20a4 4 0 1 1 6 4M146 32a4 4 0 1 1 6 4M80 42a4 4 0 1 1 6 4M134 42a4 4 0 1 1 6 4M107 33a4 4 0 1 1 6 4M56 50a4 4 0 1 1 6 4M158 50a4 4 0 1 1 6 4" stroke="${HAIR_SHINE}" stroke-width="1.8"/>
+      <path d="M90 153v18q-26 5-48 19m88-37v18q26 5 48 19M106 88l-6 19q10 5 19 0"/>
+      ${eyes}${mouth}
+      <g class="halo">${extra}</g>${extra}
     </g>
   </svg>`;
 }
