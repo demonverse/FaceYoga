@@ -53,9 +53,9 @@ const EXERCISES = [
     id: 'cheek', name: 'Small cheek lift', area: 'Cheeks', level: 'gentle', kind: 'cycle', work: 5, rest: 5,
     desc: 'Practise a small, controlled smile.',
     steps: [
-      'Keep the jaw relaxed and teeth apart.',
-      'Lift the corners of your mouth into a small, comfortable smile.',
-      'Let the smile go completely during the release phase. Avoid straining the eyes.',
+      'Keep the jaw relaxed and teeth apart. Relax your eyes and gaze gently ahead.',
+      'Lift the corners of your mouth into a small, comfortable smile, using just your cheek and mouth muscles.',
+      'Let the smile go completely during the release phase.',
     ],
     cue: 'Smile softly',
   },
