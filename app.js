@@ -11,6 +11,9 @@
      kind      'rest'  – one steady instruction for the whole time
                'cycle' – repeat: `work` seconds of `cue`, then `rest` seconds
                          of `releaseCue` (default "Release & relax")
+     pattern   (optional, instead of work/rest) a repeating list of steps,
+               each { s: seconds, cue: 'text', move: true if it's a
+               movement rather than a hold }
      sides     true = left side for the first half, right side for the second
      seconds   how long it lasts (default 60)
      art       which drawing to use (default: the id)
@@ -90,15 +93,21 @@ const EXERCISES = [
     cue: 'Open a little',
   },
   {
-    id: 'neck', name: 'Head alignment', area: 'Neck', level: 'gentle', kind: 'cycle', work: 5, rest: 5,
+    // 4 rounds of: 3 s turn right, 5 s hold, 3 s turn left, 5 s hold = 64 s
+    id: 'neck', name: 'Head alignment', area: 'Neck', level: 'gentle', kind: 'cycle', seconds: 64,
+    pattern: [
+      { s: 3, cue: 'Turn slowly to the right', move: true },
+      { s: 5, cue: 'Hold, looking over your right shoulder' },
+      { s: 3, cue: 'Turn slowly to the left', move: true },
+      { s: 5, cue: 'Hold, looking over your left shoulder' },
+    ],
     desc: 'Slow turns to each side with a long neck.',
     steps: [
       'Sit upright and make sure your neck is long.',
       'Slowly twist your head as far as you can to the right, as though you are looking over your right shoulder. Only twist as far as is comfortable.',
       'Keep your shoulders facing forward and your face relaxed.',
-      'Repeat to the left. Hold for a count of 5 in each position. Skip if you have neck pain or dizziness.',
+      'Repeat to the left. Take about 3 seconds to turn, then hold for a count of 5 in each position. Skip if you have neck pain or dizziness.',
     ],
-    cue: 'Look over your right shoulder', releaseCue: 'Look over your left shoulder',
   },
   {
     id: 'blink', name: 'Natural blink', area: 'Eyes', level: 'gentle', kind: 'rest',
@@ -339,9 +348,9 @@ function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, c => map[c]);
 }
 
-/** "2 min" or "2.5 min" */
+/** "2 min" or "2.5 min" (to the nearest half minute) */
 function mins(seconds) {
-  const m = seconds / 60;
+  const m = Math.max(0.5, Math.round(seconds / 30) / 2);
   return `${Number.isInteger(m) ? m : m.toFixed(1)} min`;
 }
 
@@ -893,6 +902,23 @@ function phaseAt(e, t) {
     side = t < half ? 'left' : 'right';
     if (t >= half) local = t - half;
   }
+  const sideLabel = side ? (side === 'left' ? 'Left side · ' : 'Right side · ') : '';
+
+  if (e.pattern) {
+    const period = e.pattern.reduce((sum, step) => sum + step.s, 0);
+    const into = local % period;
+    let i = 0;
+    let acc = 0;
+    while (i < e.pattern.length - 1 && into >= acc + e.pattern[i].s) acc += e.pattern[i++].s;
+    const step = e.pattern[i];
+    return {
+      cue: sideLabel + step.cue,
+      work: !step.move,
+      side,
+      key: `${side}-${Math.floor(local / period)}-${i}`,
+    };
+  }
+
   let work = true;
   let round = 0;
   if (e.kind === 'cycle') {
@@ -900,7 +926,6 @@ function phaseAt(e, t) {
     round = Math.floor(local / period);
     work = local % period < e.work;
   }
-  const sideLabel = side ? (side === 'left' ? 'Left side · ' : 'Right side · ') : '';
   return {
     cue: sideLabel + (work ? e.cue : (e.releaseCue || 'Release & relax')),
     work,
@@ -911,7 +936,9 @@ function phaseAt(e, t) {
 
 function rhythmText(e) {
   let text;
-  if (e.kind === 'cycle') {
+  if (e.pattern) {
+    text = `Pattern: ${e.pattern.map(step => `${step.s} s “${step.cue}”`).join(', then ')}. Repeat only while comfortable.`;
+  } else if (e.kind === 'cycle') {
     text = `Pattern: ${e.work} s “${e.cue}”, then ${e.rest} s “${e.releaseCue || 'Release & relax'}”. Repeat only while comfortable.`;
   } else {
     text = e.level === 'gentle' ? 'Rest or move naturally for the minute.' : 'Keep going steadily for the whole time.';
