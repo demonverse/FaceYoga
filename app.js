@@ -155,7 +155,7 @@ const EXERCISES = [
     id: 'v-eyes', name: 'The V', area: 'Eyes', level: 'active', kind: 'cycle', work: 10, rest: 5, art: 'v',
     desc: 'A classic hold for the muscles around the eyes.',
     steps: [
-      'Press your middle fingers lightly where your eyebrows begin, beside the nose, and your index fingers at the outer ends of the brows, making a V.',
+      'Place your middle fingers on the bridge of your nose at the inner corners of your eyes, and your index fingers at the outer corners of your eyes, so each hand makes a V.',
       'Look up towards the ceiling and squint, lifting your lower eyelids upwards.',
       'Hold, then relax and blink. Never press on the eyeballs.',
     ],
@@ -535,7 +535,8 @@ function art(id = 'reset') {
       break;
     case 'v':
       eyes = '<path d="M70 80q10-4 20 0m40 0q10-4 20 0"/>';
-      extra = dot(92, 66) + dot(68, 64) + dot(128, 66) + dot(152, 64);
+      // fingertips at the inner and outer corners of the eyes
+      extra = dot(95, 80) + dot(64, 80) + dot(125, 80) + dot(156, 80);
       break;
     case 'wide':
       eyes = wideEyes;
